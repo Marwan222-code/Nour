@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    text-align:center;
+    max-width:400px;
+    margin:auto;
+    overflow-x:hidden;
+}
+
+.page{display:none;}
+.active{display:block;}
+
+#page1{
+    height:100vh;
+    background:#ff4b5c;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+/* buttons */
+button{
+    cursor:pointer;
+    border:none;
+    border-radius:25px;
+    padding:12px 18px;
+    font-size:16px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    opacity:0.9;
+}
+
+/* YES / NO */
+#yes{
+    background:linear-gradient(45deg,#28a745,#00c853);
+    color:white;
+    width:80%;
+    margin:10px 0;
+}
+
+#no{
+    background:black;
+    color:white;
+    position:absolute;
+}
+
+/* Gift intro */
+#giftIntro{
+    height:100vh;
+    background:#fff0f5;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.gif{
+    width:220px;
+    margin-top:20px;
+}
+
+/* Gift menu */
+#giftMenu{
+    min-height:100vh;
+    padding-top:30px;
+}
+
+.gifts-container{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    align-items:center;
+    margin-top:40px;
+}
+
+.gift-card{
+    width:180px;
+    height:120px;
+    background:#ffd6e0;
+    border-radius:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+}
+
+/* Photos */
+.big-img{
+    width:90%;
+    border-radius:15px;
+}
+
+/* Music */
+.music-card{
+    background:#fff5f8;
+    border-radius:20px;
+    padding:20px;
+    margin:20px auto;
+    max-width:360px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+video{
+    width:100%;
+    border-radius:15px;
+}
+
+.controls button{
+    background:#ff4b5c;
+    color:white;
+    margin:5px;
+}
+
+/* popup */
+.popup{
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:rgba(0,0,0,0.85);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.popup-box{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+}
+
+/* hearts */
+.heart{
+    position:fixed;
+    bottom:0;
+    animation:rise 4s linear infinite;
+}
+
+@keyframes rise{
+    to{
+        transform:translateY(-100vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="song" src="song.mp3"></audio>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+    <h1>Do you love me? ❤️</h1>
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+</div>
+
+<!-- Gift Intro -->
+<div id="giftIntro" class="page">
+    <h1>I have something for you 🎁</h1>
+    <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" class="gif">
+    <button onclick="openPage('giftMenu')">Open ❤️</button>
+</div>
+
+<!-- Gift Menu -->
+<div id="giftMenu" class="page">
+    <h2>Choose your gift 💕</h2>
+
+    <div class="gifts-container">
+        <div class="gift-card" onclick="openPage('photos')">📸 Photos</div>
+        <div class="gift-card" onclick="openPage('music')">🎵 Music</div>
+        <div class="gift-card" onclick="openPage('message')">💌 Message</div>
+    </div>
+</div>
+
+<!-- Photos -->
+<div id="photos" class="page">
+    <h1>Our Memories ❤️</h1>
+    <img id="slider" src="1.jpg" class="big-img">
+    <button onclick="back()">Back</button>
+</div>
+
+<!-- Music -->
+<div id="music" class="page">
+    <h1>Your Song 🎵</h1>
+
+    <div class="music-card">
+        <video id="myVideo">
+            <source src="_رامي صبري - كلمه.mp4" type="video/mp4">
+        </video>
+
+        <div class="controls">
+            <button onclick="playVideo()">Play ▶️</button>
+            <button onclick="pauseVideo()">Pause ⏸️</button>
+        </div>
+    </div>
+
+    <button onclick="back()" style="background:#ff4b5c;color:white;width:80%;">
+        Back
+    </button>
+</div>
+
+<!-- Message -->
+<div id="message" class="page">
+    <h1>My Message 💌</h1>
+    <p id="typing"></p>
+    <button onclick="marry()">Marry me 💍</button>
+    <button onclick="back()">Back</button>
+</div>
+
+<!-- Popup -->
+<div id="popup" class="popup" style="display:none;">
+    <div class="popup-box">
+        <img src="WhatsApp Image 2026-01-20 at 6.29.39 PM.png" style="width:100px;border-radius:15px;">
+        <h2>Will you marry me? 💍</h2>
+        <button onclick="accept()">Yes 😍</button>
+        <button id="no2">No 😏</button>
+    </div>
+</div>
+
+<script>
+
+// navigation
+function openPage(id){
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+
+    if(id==="message"){
+        startTyping();
+    }
+}
+
+function back(){openPage("giftMenu");}
+
+// YES button
+document.getElementById("yes").onclick=()=>{
+    openPage("giftIntro");
+};
+
+// NO move
+let no=document.getElementById("no");
+no.addEventListener("mouseover",()=>{
+    no.style.left=Math.random()*300+"px";
+    no.style.top=Math.random()*300+"px";
+});
+
+// slider
+let images=["1.jpg","2.jpg","3.jpg"];
+let i=0;
+
+setInterval(()=>{
+    let slider=document.getElementById("slider");
+    if(slider){
+        i=(i+1)%images.length;
+        slider.src=images[i];
+    }
+},2000);
+
+// typing
+let text="You are the best thing that ever happened to me ❤️";
+let index=0;
+
+function startTyping(){
+    document.getElementById("typing").innerHTML="";
+    index=0;
+    type();
+}
+
+function type(){
+    if(index<text.length){
+        document.getElementById("typing").innerHTML+=text[index];
+        index++;
+        setTimeout(type,50);
+    }
+}
+
+// popup
+function marry(){
+    document.getElementById("popup").style.display="flex";
+}
+
+function accept(){
+    const popupBox = document.querySelector(".popup-box");
+
+    popupBox.innerHTML="<h1>She said YES ❤️</h1>";
+
+    // close when clicking outside
+    document.getElementById("popup").addEventListener("click", function(e){
+        if(e.target.id === "popup"){
+            document.getElementById("popup").style.display="none";
+        }
+    });
+}
+
+// moving NO2
+document.addEventListener("mouseover",function(e){
+    if(e.target.id==="no2"){
+        e.target.style.transform=`translate(${Math.random()*200-100}px,${Math.random()*200-100}px)`;
+    }
+});
+
+// hearts
+setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.innerHTML="❤️";
+    heart.className="heart";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+},300);
+
+// video controls
+const video=document.getElementById("myVideo");
+
+function playVideo(){
+    video.play();
+}
+
+function pauseVideo(){
+    video.pause();
+}
+
+</script>
+
+</body>
+</html>
